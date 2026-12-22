@@ -14,6 +14,7 @@ type ExportDialogProps = {
   onFormatChange: (value: "png") => void;
   onClose: () => void;
   onExport: () => void;
+  onPrint?: () => void;
   exporting: boolean;
   error: string;
 };
@@ -26,6 +27,7 @@ export function ExportDialog({
   onFormatChange,
   onClose,
   onExport,
+  onPrint,
   exporting,
   error,
 }: ExportDialogProps) {
@@ -90,6 +92,16 @@ export function ExportDialog({
           >
             {exporting ? "Exporting..." : "Export PNG"}
           </button>
+          {onPrint && (
+            <button
+              type="button"
+              className="secondaryButton"
+              onClick={onPrint}
+              disabled={exporting}
+            >
+              Print guide
+            </button>
+          )}
         </div>
       </div>
     </div>
