@@ -54,6 +54,10 @@ function loadEditorSettings(): EditorSettings {
         ...DEFAULT_EDITOR_SETTINGS.pencil,
         ...parsed.pencil,
       },
+      wood: {
+        ...DEFAULT_EDITOR_SETTINGS.wood,
+        ...parsed.wood,
+      },
       zoom: {
         ...DEFAULT_EDITOR_SETTINGS.zoom,
         ...parsed.zoom,
@@ -144,6 +148,14 @@ export function useEditorSettings() {
     setPaperBrightnessState,
   ] = useState(
     initialSettings.pencil.paperBrightness,
+  )
+
+  const [woodShading, setWoodShadingState] = useState(
+    initialSettings.wood.shading,
+  )
+
+  const [woodDarkness, setWoodDarknessState] = useState(
+    initialSettings.wood.darkness,
   )
 
   const [
@@ -247,6 +259,14 @@ export function useEditorSettings() {
       [],
     )
 
+  const setWoodShading = useCallback((value: number) => {
+    setWoodShadingState(value)
+  }, [])
+
+  const setWoodDarkness = useCallback((value: number) => {
+    setWoodDarknessState(value)
+  }, [])
+
   const setZoom = useCallback(
     (value: number) => {
       setZoomState(value)
@@ -288,6 +308,10 @@ export function useEditorSettings() {
           color: pencilColor,
           paperBrightness,
         },
+        wood: {
+          shading: woodShading,
+          darkness: woodDarkness,
+        },
         zoom: {
           zoom,
         },
@@ -313,6 +337,8 @@ export function useEditorSettings() {
       pencilDarkness,
       pencilColor,
       paperBrightness,
+      woodShading,
+      woodDarkness,
       zoom,
     ])
 
@@ -330,6 +356,8 @@ export function useEditorSettings() {
     pencilDarkness,
     pencilColor,
     paperBrightness,
+    woodShading,
+    woodDarkness,
 
     zoom,
 
@@ -346,6 +374,8 @@ export function useEditorSettings() {
     setPencilDarkness,
     setPencilColor,
     setPaperBrightness,
+    setWoodShading,
+    setWoodDarkness,
 
     setZoom,
 
