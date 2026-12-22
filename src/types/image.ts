@@ -17,3 +17,8 @@ export type PencilSettings = {
   color: string
   paperBrightness: number
 }
+
+export type WoodSettings = {
+  shading: number
+  darkness: number
+}
