@@ -11,6 +11,7 @@ export type {
   ImageDimensions,
   ImageAdjustmentSettings,
   PencilSettings,
+  WoodSettings,
 } from './image'
 
 export type {
