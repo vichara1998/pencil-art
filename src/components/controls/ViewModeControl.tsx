@@ -3,6 +3,7 @@ import {
   Image,
   Pencil,
   Palette,
+  Flame,
 } from 'lucide-react'
 
 import type { Mode } from '../../types'
@@ -45,6 +46,11 @@ const modes: {
     value: 'color-grid',
     label: 'Color + Grid',
     icon: <Grid3X3 size={16} />,
+  },
+  {
+    value: 'wood',
+    label: 'Wood Burning',
+    icon: <Flame size={16} />,
   },
 ]
 
