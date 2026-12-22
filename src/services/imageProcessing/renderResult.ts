@@ -12,6 +12,10 @@ export type RenderOptions = {
   pencilColor: string
   pencilDarkness: number
   paperBrightness: number
+  wood?: {
+    shading: number
+    darkness: number
+  }
   gridSize: number
   zoom: number
   paletteFilter?: {
@@ -32,6 +36,7 @@ export function renderResult(
     pencilColor,
     pencilDarkness,
     paperBrightness,
+    wood,
     gridSize,
     zoom,
     paletteFilter,
@@ -92,7 +97,16 @@ export function renderResult(
     )
   }
 
-  if (mode === 'pencil-grid' || mode === 'color-grid') {
+  if (mode === 'wood') {
+    renderWoodImage(
+      context,
+      source,
+      wood?.shading ?? 3,
+      wood?.darkness ?? 78,
+    )
+  }
+
+  if (mode === 'pencil-grid' || mode === 'color-grid' || mode === 'wood') {
     drawGrid(
       context,
       canvas.width,
@@ -249,6 +263,46 @@ function renderPencilImage(
       paperBrightness * (1 - opacity) + pencil[2] * opacity,
     )
     output.data[pixelIndex + 3] = 255
+  }
+
+  context.putImageData(output, 0, 0)
+}
+
+function renderWoodImage(
+  context: CanvasRenderingContext2D,
+  source: ImageData,
+  shadingDetail: number,
+  burnDarkness: number,
+): void {
+  const output = new ImageData(source.width, source.height)
+  const spacing = 11 - shadingDetail * 1.25
+
+  for (let index = 0; index < source.data.length; index += 4) {
+    const red = source.data[index]
+    const green = source.data[index + 1]
+    const blue = source.data[index + 2]
+    const luminance = red * 0.299 + green * 0.587 + blue * 0.114
+    const tone = Math.max(0, Math.min(1, 1 - luminance / 255))
+
+    const pixelIndex = index / 4
+    const x = pixelIndex % source.width
+    const y = Math.floor(pixelIndex / source.width)
+    const diagonal = (x + y) % Math.max(2, Math.round(spacing))
+    const cross = (x - y) % Math.max(2, Math.round(spacing))
+    const dotPattern = ((x * 5 + y * 3) % 17) / 17
+    const markPattern =
+      diagonal === 0 ||
+      (shadingDetail >= 4 && cross === 0) ||
+      (shadingDetail >= 2 && dotPattern < tone * 0.55)
+
+    const opacity = markPattern
+      ? tone * (burnDarkness / 100)
+      : 0
+
+    output.data[index] = Math.round(250 * (1 - opacity) + 86 * opacity)
+    output.data[index + 1] = Math.round(235 * (1 - opacity) + 54 * opacity)
+    output.data[index + 2] = Math.round(208 * (1 - opacity) + 28 * opacity)
+    output.data[index + 3] = 255
   }
 
   context.putImageData(output, 0, 0)
