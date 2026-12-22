@@ -4,6 +4,23 @@
 |--------------------------------------------------------------------------
 */
 
+.controlHint {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+
+  margin-bottom: 12px;
+  padding: 8px 10px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+
+  background: var(--color-surface-muted);
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
 .rangeControl {
   display: flex;
   flex-direction: column;
