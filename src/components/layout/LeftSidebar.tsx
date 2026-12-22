@@ -5,6 +5,7 @@ import {
   ImageAdjustmentControl,
   PencilControl,
   ZoomControl,
+  WoodControl,
 } from "../controls";
 
 import type { Mode } from "../../types";
@@ -23,6 +24,8 @@ type LeftSidebarProps = {
   pencilDarkness: number;
   pencilColor: string;
   paperBrightness: number;
+  woodShading: number;
+  woodDarkness: number;
 
   zoom: number;
 
@@ -49,6 +52,8 @@ type LeftSidebarProps = {
   onPencilColorChange: (value: string) => void;
 
   onPaperBrightnessChange: (value: number) => void;
+  onWoodShadingChange: (value: number) => void;
+  onWoodDarknessChange: (value: number) => void;
 
   onZoomChange: (value: number) => void;
   onResetView: () => void;
@@ -66,6 +71,8 @@ export function LeftSidebar({
   pencilDarkness,
   pencilColor,
   paperBrightness,
+  woodShading,
+  woodDarkness,
   zoom,
   onModeChange,
   onGridSizeChange,
@@ -79,6 +86,8 @@ export function LeftSidebar({
   onPencilDarknessChange,
   onPencilColorChange,
   onPaperBrightnessChange,
+  onWoodShadingChange,
+  onWoodDarknessChange,
   onZoomChange,
   onResetView,
 }: LeftSidebarProps) {
@@ -114,6 +123,13 @@ export function LeftSidebar({
         onDarknessChange={onPencilDarknessChange}
         onColorChange={onPencilColorChange}
         onPaperBrightnessChange={onPaperBrightnessChange}
+      />
+
+      <WoodControl
+        shading={woodShading}
+        darkness={woodDarkness}
+        onShadingChange={onWoodShadingChange}
+        onDarknessChange={onWoodDarknessChange}
       />
 
       <ZoomControl
