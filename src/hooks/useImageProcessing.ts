@@ -235,6 +235,7 @@ export function useImageProcessing({
             pencilColor: settings.pencil.color,
             pencilDarkness: settings.pencil.darkness,
             paperBrightness: settings.pencil.paperBrightness,
+            wood: settings.wood,
             gridSize: settings.grid.size,
             zoom: settings.zoom.zoom,
             paletteFilter: settings.paletteFilter,
