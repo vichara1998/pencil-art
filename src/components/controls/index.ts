@@ -21,3 +21,7 @@ export {
 export {
   ZoomControl,
 } from './ZoomControl'
+
+export {
+  WoodControl,
+} from './WoodControl'
