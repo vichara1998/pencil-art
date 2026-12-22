@@ -24,6 +24,10 @@ export const DEFAULT_EDITOR_SETTINGS: EditorSettings = {
     color: '#222222',
     paperBrightness: 245,
   },
+  wood: {
+    shading: 3,
+    darkness: 78,
+  },
 
   zoom: {
     zoom: 1,
