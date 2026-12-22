@@ -4,6 +4,7 @@ export type Mode =
   | 'color'
   | 'pencil-grid'
   | 'color-grid'
+  | 'wood'
 
 export type RGB = [
   number,
