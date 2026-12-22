@@ -106,6 +106,10 @@ export default function App() {
         color: settings.pencilColor,
         paperBrightness: settings.paperBrightness,
       },
+      wood: {
+        shading: settings.woodShading,
+        darkness: settings.woodDarkness,
+      },
       zoom: {
         zoom: settings.zoom,
       },
@@ -126,6 +130,8 @@ export default function App() {
       settings.pencilDarkness,
       settings.pencilColor,
       settings.paperBrightness,
+      settings.woodShading,
+      settings.woodDarkness,
       settings.zoom,
       paletteFilterEnabled,
       filterSelectedColors,
@@ -212,6 +218,36 @@ export default function App() {
     settings.setZoom(1);
     setViewResetKey((current) => current + 1);
   }, [settings.setZoom]);
+
+  const handlePrintGuide = useCallback(() => {
+    const displayCanvas = canvas.displayCanvasRef.current;
+    if (!displayCanvas) {
+      return;
+    }
+
+    const printWindow = window.open("", "_blank");
+    if (!printWindow) {
+      return;
+    }
+
+    printWindow.document.write(`
+      <!doctype html>
+      <html>
+        <head>
+          <title>Wood Burning Guide</title>
+          <style>
+            @page { size: landscape; margin: 12mm; }
+            html, body { margin: 0; width: 100%; height: 100%; }
+            body { display: grid; place-items: center; }
+            img { max-width: 100%; max-height: 100%; object-fit: contain; }
+          </style>
+        </head>
+        <body><img src="${displayCanvas.toDataURL("image/png")}" /></body>
+      </html>
+    `);
+    printWindow.document.close();
+    printWindow.onload = () => printWindow.print();
+  }, [canvas.displayCanvasRef]);
 
   const handleReturnHome = useCallback(() => {
     upload.clearImage();
@@ -441,11 +477,15 @@ export default function App() {
             pencilDarkness={settings.pencilDarkness}
             pencilColor={settings.pencilColor}
             paperBrightness={settings.paperBrightness}
+            woodShading={settings.woodShading}
+            woodDarkness={settings.woodDarkness}
             onPencilSensitivityChange={settings.setPencilSensitivity}
             onPencilThicknessChange={settings.setPencilThickness}
             onPencilDarknessChange={settings.setPencilDarkness}
             onPencilColorChange={settings.setPencilColor}
             onPaperBrightnessChange={settings.setPaperBrightness}
+            onWoodShadingChange={settings.setWoodShading}
+            onWoodDarknessChange={settings.setWoodDarkness}
             zoom={settings.zoom}
             onZoomChange={settings.setZoom}
             onResetView={handleResetView}
@@ -547,6 +587,7 @@ export default function App() {
           onFormatChange={imageExport.setExportFormat}
           onClose={imageExport.closeExport}
           onExport={imageExport.exportCurrentImage}
+          onPrint={handlePrintGuide}
           exporting={imageExport.exporting}
         />
       )}
